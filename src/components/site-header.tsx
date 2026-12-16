@@ -13,15 +13,19 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  if (pathname === "/login" || pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background">
-      <div className="flex min-h-site-header flex-wrap items-center gap-x-3 px-3 sm:gap-x-8 sm:px-6">
-        <Link href="/" className="inline-flex shrink-0 items-center gap-2 rounded-sm font-display text-lg font-medium tracking-tight">
-          <Image src="/images/falconIc.png" alt="" width={32} height={32} className="size-8 object-contain" />
+      <div className="flex min-h-site-header flex-wrap items-center gap-x-2 px-3 sm:gap-x-8 sm:px-6">
+        <Link href="/" className="inline-flex shrink-0 items-center gap-1.5 rounded-sm font-display text-lg font-medium tracking-tight sm:gap-2">
+          <Image src="/images/falconIc.png" alt="" width={32} height={32} className="size-7 object-contain sm:size-8" />
           Vipekit
+          <span className="rounded-sm border border-border bg-muted px-1.5 py-0.5 font-sans text-xs leading-none font-medium tracking-normal text-muted-foreground">
+            Beta
+          </span>
         </Link>
-        <nav aria-label="Navigasi utama" className="flex min-w-0 items-center gap-1">
+        <nav aria-label="Main navigation" className="flex min-w-0 items-center gap-1">
           {navigation.map(({ href, label }) => {
             const isCurrent = pathname === href;
 
@@ -30,7 +34,7 @@ export function SiteHeader() {
                 key={href}
                 href={href}
                 aria-current={isCurrent ? "page" : undefined}
-                className="inline-flex min-h-9 items-center rounded-md px-1.5 text-nav font-normal tracking-ui text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground sm:px-3"
+                className="inline-flex min-h-9 items-center rounded-md px-1 text-nav font-semibold tracking-ui text-muted-foreground hover:bg-accent hover:text-accent-foreground aria-[current=page]:text-foreground sm:px-3"
               >
                 {label}
               </Link>

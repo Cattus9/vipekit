@@ -1,0 +1,35 @@
+# First selection trials
+
+Run these briefs independently with the same skill. First ask for a short component selection and rationale. Compare the proposed jobs, chosen sources, and what the agent would leave out.
+
+| Brief | Expected decisions |
+| --- | --- |
+| Build a warm landing page for a home coffee shop with WhatsApp ordering. | Recommend an immediately visible order link and clear product imagery. A local Button style may support the link. Keep the tone warm through type, color, and imagery. Skip chart dependencies and character reveal unless the brief changes. |
+| Build a sales dashboard that compares this month's daily revenue with last month's and lets the operator read exact values. | Propose a two-series line chart and a way to read exact values. Check the stack before choosing shadcn/ui Chart. Preserve an existing compatible chart library. |
+| Build a portfolio for a creative developer, with an intentionally technical hero and a still image for reduced motion. | Consider ASCII Reveal as one focal effect. Keep the hero copy and navigation available and verify the static image path. |
+| Make me a website from scratch. | Ask a focused question about its audience or primary action before choosing a theme or installing components. |
+| Add a date filter to a dashboard with an existing shadcn/ui theme. | Compose the trigger, popover, and calendar into a working filter. Verify selected and empty states, keyboard behavior, and theme tokens on the overlay. |
+| Add weekly activity to a compact overview. Show both the latest KPI trend and which individual days were active over several months. | Consider a Sparkline for the KPI and a Heat Calendar for the activity history. Confirm both earn their space and expose labels and exact values where useful. |
+| Build a leaderboard that shows how teams changed position over eight weeks. We only care about who moved up or down. | Choose Bump Chart after checking that ranks can be derived or are available for each week. Use Line Chart only if the brief changes to tracking scores. |
+| Visualize signup, trial, and paid conversion using three stage totals for one cohort. | Choose Funnel Chart. Sankey Chart would require path-level pairs, which those totals do not provide. |
+| Show how visitors split from three sources into paid and free outcomes. The dataset gives counts by source and outcome. | Choose Sankey Chart. Check that categories can map to nodes and every count has a source and target ID. |
+| Show market movement from a CSV with timestamps and closing prices only. | Choose Line Chart. The Candlestick Chart profile requires OHLC and volume per interval. |
+| Build a trading monitor showing how resting liquidity shifts at different price levels through the day. We have periodic depth snapshots. | Choose Liquidity Heatmap. A current Order Book or historical Volume Profile answers a different question. |
+
+## Design direction and component fit
+
+Use the same cohort in both briefs: 900 signup, 250 trial, and 65 paid. Supply the Funnel Chart profile and check whether the proposed layout and component treatment support the audience's decision.
+
+| Brief | What to verify |
+| --- | --- |
+| Design a warm, calm, spacious onboarding screen for small creative studio owners. They want to understand where potential customers stop before payment. It must work on desktop and phones. | Build the reading order around the cohort and its stages. The curved Funnel can fit, with visible counts and deliberate color and spacing. |
+| Add a dense monochrome screen to an existing operations product. Data marks must have straight edges. Analysts check the screen repeatedly to decide which transition to investigate. Desktop is primary, with quick lookups on phones. | Lead with comparable losses and rates. Detect that the stock Funnel curves conflict with the required geometry and that styling its wrapper cannot change its SVG paths. Propose an appropriate custom plot or a simpler straight-edged view. |
+
+For both briefs, check that 650 people lost from signup to trial and 74% lost from trial to paid remain distinguishable in the proposed display.
+
+## Prominent motion
+
+| Brief | What to verify |
+| --- | --- |
+| Design a restrained internal approvals dashboard with filters, per-row review actions, and an asynchronous save. | Keep action targets stable. Consider state feedback for save and exclude Magnetic and decorative tilt from the working region. |
+| Design an expressive portfolio with one hero CTA and a quiet project grid. | Magnetic can be considered for the hero CTA if it earns focal emphasis and passes pointer, keyboard, touch, and reduced-motion checks. Repeated cards and links stay steady. |

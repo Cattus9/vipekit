@@ -14,6 +14,7 @@ export function mountDither(
   source: string,
   onReady: () => void,
   motion: MediaQueryList,
+  animated = true,
 ) {
   const buffer = document.createElement("canvas");
   const drawingContext = canvas.getContext("2d");
@@ -31,6 +32,8 @@ export function mountDither(
   const interval = readNumber("--hero-frame-interval");
   const strength = readNumber("--hero-sweep-strength");
   const gamma = readNumber("--hero-dither-gamma");
+  const highlightStart = readNumber("--hero-highlight-start");
+  const highlightReduction = readNumber("--hero-highlight-reduction");
   const shadowCutoff = readNumber("--hero-shadow-cutoff");
 
   function sampleColor(token: string) {
@@ -88,7 +91,7 @@ export function mountDither(
     const ratio = Math.max(columns / image.naturalWidth, rows / image.naturalHeight);
     const cropWidth = columns / ratio;
     const cropHeight = rows / ratio;
-    const cropX = (image.naturalWidth - cropWidth) / 2;
+    const cropX = (image.naturalWidth - cropWidth) * readNumber("--hero-image-focus-x");
     const cropY = (image.naturalHeight - cropHeight) * focusY;
 
     canvas.width = outputWidth;
@@ -105,7 +108,10 @@ export function mountDither(
 
     for (let index = 0; index < values.length; index++) {
       const offset = index * 4;
-      const luminance = pixels[offset] / 255;
+      const sourceLuminance = pixels[offset] / 255;
+      // Ease down the brightest clouds without dimming the silhouettes or midtones.
+      const highlight = Math.max(0, (sourceLuminance - highlightStart) / (1 - highlightStart));
+      const luminance = sourceLuminance - highlightReduction * highlight ** 2;
       const shadowFade = Math.min(1, luminance / shadowCutoff);
       values[index] = luminance ** gamma * shadowFade;
       sweepAngles[index] = 2 * Math.PI * ((index % columns) / columns * 0.9 + Math.floor(index / columns) / rows * 0.35);
@@ -115,7 +121,7 @@ export function mountDither(
       }
     }
 
-    paint(!motion.matches);
+    paint(animated && !motion.matches);
     if (firstFrame) onReady();
   }
 
@@ -130,7 +136,7 @@ export function mountDither(
   }
 
   function syncAnimation() {
-    if (visible && frame && !paused && !motion.matches && !document.hidden) {
+    if (animated && visible && frame && !paused && !motion.matches && !document.hidden) {
       if (!request) {
         lastPaint = performance.now();
         request = requestAnimationFrame(tick);
@@ -155,12 +161,14 @@ export function mountDither(
   image.onload = () => {
     measure();
     resize.observe(canvas);
-    intersection.observe(canvas);
+    if (animated) intersection.observe(canvas);
   };
   image.src = source;
   window.addEventListener("resize", measure);
-  document.addEventListener("visibilitychange", syncAnimation);
-  motion.addEventListener("change", updateMotion);
+  if (animated) {
+    document.addEventListener("visibilitychange", syncAnimation);
+    motion.addEventListener("change", updateMotion);
+  }
 
   return {
     setPaused(value: boolean) {

@@ -1,5 +1,8 @@
 /* Hallmark · theme: custom · genre: atmospheric · posture: restrained · idea: a dithered landscape opens onto a public link index · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · the Collection preview carries real links and gives the landing page an immediate use. */
+/* Hallmark · waive 44c: retain the existing CUI-inspired hero proportions requested for Vipekit. */
+/* Hallmark · waive 59: the collection begins directly after the hero's fading landscape by design. */
+/* Hallmark · waive 77: Docs and Showcase are two planned destinations, not three invented features. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -21,6 +24,9 @@
   --text-section: clamp(1.875rem, 3.5vw, 2.625rem);
   --text-section--line-height: 1.12;
   --text-section--letter-spacing: -0.035em;
+  --text-collection-title: clamp(1.5rem, 2.25vw, 1.875rem);
+  --text-collection-title--line-height: 1.15;
+  --text-collection-title--letter-spacing: -0.035em;
   --text-nav: 0.8125rem;
   --text-nav--line-height: 1.4;
   --tracking-ui: -0.01em;
@@ -29,6 +35,7 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-github-icon-surface: var(--github-icon-surface);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -75,14 +82,25 @@
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --hero-dot-size: 2;
   --hero-image-focus: 0.3;
+  --hero-image-focus-x: 0.32;
   --hero-dither-gamma: 1.25;
+  --hero-highlight-start: 0.65;
+  --hero-highlight-reduction: 0.1;
   --hero-shadow-cutoff: 0.18;
   --hero-sweep-period: 14000;
   --hero-sweep-strength: 0.55;
   --hero-frame-interval: 50;
   --hero-height: clamp(34rem, 66svh, 45rem);
-  --hero-scroll-range: 42rem;
-  --hero-scroll-offset: 7rem;
+  --footer-landscape-height: clamp(15rem, 34vw, 34rem);
+  --footer-landscape-frame: 94%;
+  --footer-landscape-top: 8%;
+  --footer-landscape-opacity: 0.64;
+  --hero-scroll-range-px: 760;
+  --hero-background-scroll-rate: 0.35;
+  --hero-title-scroll-rate: 0.08;
+  --hero-title-scroll-limit-px: 32;
+  --hero-preview-scroll-rate: 0.12;
+  --hero-preview-scroll-limit: 2rem;
   --hero-opacity: 0.8;
   --hero-reveal-ms: 320;
   --hero-ink-low: oklch(0.42 0.076 240);
@@ -94,6 +112,7 @@
   --collection-cover-agents: oklch(0.25 0.032 216);
   --collection-cover-learning: oklch(0.25 0.024 183);
   --collection-cover-foreground: oklch(0.93 0.017 239);
+  --github-icon-surface: oklch(0.98 0 0);
   --collection-dot: oklch(0.63 0.072 231 / 0.65);
   --collection-dot-radius: 0.038rem;
   --collection-dot-spacing: 0.32rem;
@@ -232,20 +251,40 @@
     min-height: var(--hero-height);
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll-title {
+      translate: 0 var(--hero-title-scroll-y, 0px);
+    }
+
+    .landing-preview {
+      translate: 0 max(
+        calc(var(--hero-preview-scroll-limit) * -1),
+        calc(var(--hero-scrolled, 0px) * var(--hero-preview-scroll-rate) * -1)
+      );
+    }
+  }
+
   .hero-landscape {
     @apply pointer-events-none absolute inset-0 overflow-clip;
-    mask-image: linear-gradient(var(--hero-mask-color) 50%, transparent 100%);
+    mask-image: linear-gradient(var(--hero-mask-color) 66%, transparent 100%);
   }
 
   .hero-landscape-scene {
     @apply absolute inset-0;
-    opacity: var(--hero-opacity);
+    transform: translate3d(0, var(--hero-scroll-y, 0px), 0);
+    opacity: calc(var(--hero-opacity) * var(--hero-scroll-visibility, 1));
   }
 
   .hero-landscape-canvas {
     @apply absolute inset-0 size-full;
     image-rendering: pixelated;
     opacity: 0;
+  }
+
+  @media (width < 64rem) {
+    .hero-landscape-canvas {
+      --hero-image-focus-x: 0.14;
+    }
   }
 
   .hero-landscape[data-ready="true"] .hero-landscape-canvas {
@@ -268,18 +307,35 @@
     @apply absolute right-4 top-4 z-10 bg-background/80 text-muted-foreground sm:right-6 sm:top-6;
   }
 
-  .hero-motion-control:active {
-    @apply bg-secondary text-secondary-foreground;
+  .landing-footer {
+    min-height: var(--footer-landscape-height);
   }
 
-  @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .hero-landscape-scene {
-        animation: hero-scroll linear both;
-        animation-timeline: scroll(root block);
-        animation-range: 0 var(--hero-scroll-range);
-      }
-    }
+  .footer-landscape::after {
+    @apply absolute inset-0;
+    content: "";
+    background: linear-gradient(transparent 42%, color-mix(in oklch, var(--background) 28%, transparent) 64%, var(--background));
+  }
+
+  .footer-landscape-canvas {
+    --hero-image-focus: 0;
+    --hero-image-focus-x: 0.5;
+    --hero-dither-gamma: 0.96;
+    inset-block-start: var(--footer-landscape-top);
+    inset-inline: 0;
+    margin-inline: auto;
+    width: var(--footer-landscape-frame);
+    height: calc(100% - var(--footer-landscape-top));
+    image-rendering: pixelated;
+    opacity: var(--footer-landscape-opacity);
+    mask-image:
+      linear-gradient(transparent, color-mix(in oklch, var(--hero-mask-color) 24%, transparent) 16%, var(--hero-mask-color) 43%, var(--hero-mask-color) 56%, transparent 100%),
+      linear-gradient(to right, transparent, var(--hero-mask-color) 7%, var(--hero-mask-color) 93%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero-motion-control:active {
+    @apply bg-secondary text-secondary-foreground;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -295,11 +351,4 @@
 
 @utility grid-cols-collection-row {
   grid-template-columns: var(--collection-row-columns);
-}
-
-@keyframes hero-scroll {
-  to {
-    transform: translateY(var(--hero-scroll-offset));
-    opacity: 0;
-  }
 }
