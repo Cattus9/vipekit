@@ -49,7 +49,7 @@ const footerGroups = [
 
 export default function HomePage() {
   const featured = collectionLinks.filter((link) => link.featured).slice(0, 4);
-  const skillRepository = process.env.VIPEKIT_SKILL_REPOSITORY?.trim();
+  const skillRepository = process.env.VIPEKIT_SKILL_REPOSITORY?.trim() || "Cattus9/vipekit-ext";
   const skillInstallCommand = skillRepository && /^[\w-]+\/[\w.-]+$/.test(skillRepository)
     ? `npx skills add ${skillRepository} --skill vipekit-frontend`
     : undefined;

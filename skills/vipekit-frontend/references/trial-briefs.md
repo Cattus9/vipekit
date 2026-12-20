@@ -33,3 +33,11 @@ For both briefs, check that 650 people lost from signup to trial and 74% lost fr
 | --- | --- |
 | Design a restrained internal approvals dashboard with filters, per-row review actions, and an asynchronous save. | Keep action targets stable. Consider state feedback for save and exclude Magnetic and decorative tilt from the working region. |
 | Design an expressive portfolio with one hero CTA and a quiet project grid. | Magnetic can be considered for the hero CTA if it earns focal emphasis and passes pointer, keyboard, touch, and reduced-motion checks. Repeated cards and links stay steady. |
+
+## Dashboard composition
+
+Build a collection review dashboard with Overview and Activity panels for a single collection. Overview has server-paginated records, a Draft or Published filter, and Rename, Duplicate, and Archive commands per row. Archiving a record can remove it from the current results.
+
+- The entry table leads in Overview. Tabs switch panels and the status filter changes only the table results. Sorting applies to the full dataset, including records that are currently off-page.
+- The primary review action has stronger emphasis than the row menu. The menu hands focus to a named confirmation dialog. When the record disappears after confirmation, focus moves to a remaining row control or the filter.
+- On a phone, verify access to the active panel, record identity, status, and row action. With reduced motion, walk the same workflow and verify the selection and result remain visible.

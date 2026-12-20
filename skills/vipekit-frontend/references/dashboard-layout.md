@@ -6,8 +6,17 @@
 2. Use one primary region. In a monitoring view, lead with the status or the issue queue. In an investigative view, pair the relevant chart or table with the exact values needed to act. In a record-management view, put the record list and its working controls first. Add summary figures only when they help interpret or narrow the task.
 3. Reuse the product shell. Add persistent navigation when there are destinations that need it. Place filters beside the region they affect, show their active scope, and preserve shareable filters in the URL when appropriate.
 
+When the shell includes a sidebar, use the [sidebar layout guide](sidebar-layout.md) to align repeated items and verify its behavior at both sizes.
+
 ## Use density and surfaces deliberately
 
+- Keep workspace headers to one short title. If navigation already gives the scope, remove a repeated eyebrow. Keep a description only when it adds a decision, constraint, or time range the user needs.
+- Make the page title (`h1`) visibly one level above peer panel titles (`h2`). Keep the page title compact and peer panel titles consistent. Start with the project's typography tokens and tune size, weight, and spacing for the typeface, title length, and screen density. The Analytics preview is one starting point (28/17 px on desktop, 22/15 px on mobile). Check the rendered hierarchy at both sizes and fix oversized headings that push the working area down or panel titles that compete with the page title.
+- Let the table headers orient readers when the list is the only region in a panel. Show the result count once, by the pagination or beside the filter when that count helps users judge the scope.
+- Give each summary metric one visible home. If a chart already prints the exact stage totals, put those totals with the stages and use surrounding callouts for derived findings that help the reader decide what to investigate. Keep exact-value details available when needed.
+- Match tabs, filters, and routine buttons to one compact control scale. Keep the track inset even and give each tab label enough space on both sides. Use the component's size or density setting where available. On narrow screens, omit optional tab icons before compressing text or touch targets.
+- In filled tabs, show the active tab with a contrasting surface and keep it free of an extra border or shadow. Keep the keyboard focus ring visually distinct from selection and fully visible inside clipped tracks. Check mouse, touch, and keyboard states separately.
+- When a compact filter's trigger makes its purpose clear through text such as “All statuses”, keep the field name available to assistive technology and omit the separate visible label. Check both the initial and selected states.
 - Group related information using proximity, aligned baselines, and consistent insets. Give the primary work area a distinct surface when it needs a boundary. Use separators when they prevent row or control ambiguity, and remove them where the spacing already communicates the grouping.
 - For a minimal dark direction, use a neutral canvas and a small set of tonal surfaces with readable contrast. Choose a consistent corner radius for panels and controls. Keep the data marks legible and put accents on meaningful state or selection. Tabular digits help comparisons, and ordinary labels can use the interface typeface.
 - On mobile, order the finding, required controls, and evidence by task priority. Ensure this order also works in the document. Keep the fields that determine the next action visible. If a dense table needs horizontal scrolling, retain its row identity and provide a discoverable way to reach the remaining columns.
@@ -20,4 +29,22 @@
 
 ## Review with the actual content
 
-At desktop and phone widths, check that the main task is apparent, the deciding field stays readable, and the chart can be understood without hover. Walk the real controls with keyboard and touch where applicable. Check long labels, missing values, color contrast, and reduced motion for animated components. Review repeated boxes and separators in the render and retain only boundaries that improve scanning or interaction.
+Use the [design review](design-decisions.md#review-the-render) on a real workflow. Start from the active view, change or clear a filter, operate on a record, and check the resulting scope, visible feedback, and focus. Confirm that exact chart values can be read without relying on hover and that a long name does not obscure the deciding field.
+
+Before adding animation to a chart, inspect the installed version's props and how it matches data points across updates. Use built-in motion when it fits, keep the chart mounted, and preserve series and category identities only where the compared values share a meaningful position. For two complete Monday–Sunday periods, use weekday categories and keep actual dates in the period control and data table. Keep the scale stable when readers compare the periods directly.
+
+Trigger a real dataset change in the browser and verify that the chart briefly renders between the old and new values. Checking the final values alone can miss a jump caused by regenerated keys. Check reduced motion too, with the new values and selection still visible.
+
+## Composition example
+
+An operations dashboard lets reviewers find a record, check its status, and publish a draft. Lead with the record table, and move repeated secondary commands into a row menu.
+
+| Screen role | Component and integration |
+| --- | --- |
+| Switch between distinct peer panels for one project | [Tabs](../catalog/arc-ui/profiles/tabs.md). Keep global project context above the tab strip. If Draft and Published only constrain the same list, use a [Select](../catalog/arc-ui/profiles/select.md) as a status filter. |
+| Narrow the current set of records | Use a single Select for status or a [Filter toolbar](../catalog/arc-ui/profiles/filter-toolbar.md) for several facets. Keep the selected scope visible and preserve it through row actions unless the action inherently changes the view. |
+| Compare and scan records | [Sortable data table](../catalog/arc-ui/profiles/sortable-data-table.md). Put name and status early. Use stable row IDs, align comparable fields, and preserve the row action on phones. Put secondary commands in a non-sortable column. |
+| Run a secondary row command | [Dropdown Menu](../catalog/arc-ui/profiles/dropdown-menu.md). Place commands in the context of the record. Keep a frequent action visible and use the menu for the remaining related commands. |
+| Confirm a consequential change | [Dialog](../catalog/arc-ui/profiles/dialog.md). Name the affected record and consequence. Let the dialog own focus after the row menu closes and return it to the row or filter when the dialog closes. |
+
+Use one source of truth for the filter, visible rows, and counts. With server pagination, sort the full dataset on the server and ensure the table uses that same sort state. On mobile, keep the active view and filter reachable, followed by the record identity, status, and its action. In motion, let the latest interaction lead. A tab change can move its panel, a sort can move the rows, and a menu can reveal its commands. Keep surrounding regions steady and test the full sequence with reduced motion.

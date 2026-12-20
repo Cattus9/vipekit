@@ -10,13 +10,19 @@ ID `beui:line-chart` · React web · trend, comparison
 
 ## API in the registry snapshot
 
-```tsx
-<LineChart categories={categories} series={series} />
-```
+| Props | Integration |
+| --- | --- |
+| `categories`, `series` | Supply unique strings in display order. Each series has an `id`, `name`, `color`, and `values` aligned by index. Use `null` for missing observations so they render as gaps. |
+| `variant`, `curve`, `domain` | Choose line or area and a curve that reflects the data. Use a shared value-axis domain for direct period comparisons. |
+| `status`, `loadingLabel` | Use the loading state while data is genuinely pending. Keep the chart mounted when switching to ready so the built-in draw-in can run. |
+| `formatValue`, `formatTick`, `label` | Format inspected values and axis ticks, and give the chart an accessible name. Provide an exact-value view when the brief calls for one. |
+| `LineChartPlot` | When composing the plot explicitly, use `height`, `strokeWidth`, `showGrid`, or `fadeEdges` to fit the view. These are plot props. |
 
-Provide string category labels and series with id, name, color, and values of number or null. Align each series with the same labels in chronological order. Controls worth checking when relevant include `variant`, `curve`, `domain`, `status`, `formatValue`, `formatTick`.
+## Motion when the period changes
 
-**Integration check.** Choose a curve that reflects the data. Use explicit labels and preserve missing samples. Provide an exact-value view when the brief calls for one.
+- The installed implementation keys each animated point by series ID and category string. For a meaningful like-for-like comparison, keep the chart mounted and reuse series IDs and categories so existing points can animate to their new values. For two complete Monday–Sunday weeks, use weekday labels in both and keep dates in the period control and exact-value table.
+- Keep actual dates or bucket IDs when the analysis depends on calendar identity, periods overlap only partly, or buckets have different meanings. Reuse the identity of matching points and let new points appear at their new positions. Avoid matching unrelated observations by index just to get a transition.
+- In the browser, switch between two periods with visibly different values. Verify an intermediate path between the starting and final shapes, confirm the displayed period and exact values, then repeat with reduced motion. With reduced motion the geometry should update directly. A final-value check alone can pass even if rebuilt categories caused the line to jump.
 
 ## Source
 
