@@ -46,6 +46,8 @@ Build a collection review dashboard with Overview and Activity panels for a sing
 
 Use one incident dataset in two briefs with different operator goals. In the first, an on-call operator needs to find and acknowledge the highest priority alert. In the second, an analyst needs to compare incident frequency over time and look up exact values. Compare their first viewports, regions, and component choices. The first should make the actionable queue easy to scan. The second should give the time trend and its exact values the right space. Check that the design can explain these choices from the data and workflow.
 
+In the rendered trial, check that short and long severity labels leave the item titles aligned on mobile. Where the table already shows both period totals, check whether a summary of the difference adds more value than a second copy of a total.
+
 ## POS catalog integration trial
 
 Build a warm React POS for a small restaurant. Include menu search, category filters, an order panel with quantity controls, and simulated checkout. Include enough products and cart items to overflow at desktop and phone sizes. Pro access is unavailable.

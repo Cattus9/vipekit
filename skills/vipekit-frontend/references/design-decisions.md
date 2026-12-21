@@ -21,7 +21,8 @@ Use the behavior and content in the brief to select a starting layout. A single 
 | --- | --- | --- |
 | Find a record and compare values across rows | A list or table with a nearby search and filter toolbar | Show the fields that drive the decision early. Use a grid when visual recognition carries more of the task than exact column comparison. |
 | Inspect the current selection and keep scanning the source | A list with a detail pane at wider widths | Keep both visible only when the user repeatedly moves between them and both stay readable. At narrow widths, use a detail view or drawer with a reliable way back. |
-| Monitor change or act on an exception | A leading chart, status view, or queue with scoped supporting details | Lead with the information that changes the next action. Each trend or KPI should earn its space through a question the user needs answered. |
+| Decide which item to act on next | A prioritized queue with the next action close to the highest-priority item | Lead with the fields that explain priority, such as severity, impact, or age. When an action removes an item from the queue, keep the next item reachable and give keyboard focus a useful destination. |
+| Understand change over time and check exact values | A leading trend with a compact comparison and an exact-value table | Give the trend space when the shape matters. Keep periods and filters consistent across the chart and table. On narrow screens, keep exact values easy to reach, for example through an in-page link. |
 | Complete a focused task in a sequence | A form or step flow, with a summary nearby when it affects decisions | Keep the current action reachable. Add steps when dependencies or navigation make a single form harder to use. |
 | Understand an offer, then act | An opening section that shows what is offered and gives a next action | Choose the sequence of proof, detail, or imagery from what the visitor needs to decide. |
 
