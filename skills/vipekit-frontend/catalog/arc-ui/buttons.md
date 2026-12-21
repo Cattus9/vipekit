@@ -7,7 +7,6 @@
 | [Split button](profiles/split-button.md) | Free |
 | [Button group](profiles/button-group.md) | Free |
 | [Floating button group](profiles/floating-button-group.md) | Free |
-| [Expanding button group](profiles/expanding-button-group.md) | Free |
 | [Copy button](profiles/copy-button.md) | Free |
 | [Action swap](profiles/action-swap.md) | Free |
 | [Icon morph](profiles/icon-morph.md) | Free |
