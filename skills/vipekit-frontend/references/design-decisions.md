@@ -49,17 +49,7 @@ Fix functional and accessibility failures in scope before calling the screen rea
 
 ### Audit the changed interface
 
-Use the relevant checks below on the changed files and the rendered workflow. This pass applies to small edits as well as new screens.
-
-| When the change includes | Verify |
-| --- | --- |
-| Actions, links, or overlays | Use native controls where possible. Check accessible names, keyboard operation, visible focus through scrolling, and focus return after dismissal. On touch, test the whole visible target. |
-| Forms or data mutations | Keep input on failure, show feedback near the affected control, and announce relevant asynchronous updates. Check pending, success, and error states. For destructive actions, choose confirmation or undo according to reversibility. |
-| Search, navigation, or filtering | When state should be shareable or recoverable, test deep links, refresh, and Back/Forward. Verify that returning to a list restores useful context. |
-| Real content or dense data | Test long and localized text, browser zoom, and narrow layouts. Make values easy to compare with consistent formatting and aligned digits where appropriate. |
-| Motion | Test repeat and interruption with fast input. Name the properties a transition should affect and verify an equivalent reduced-motion path. |
-
-For each failure, identify the affected state, how to reproduce it, and the source file and line when known. Fix and recheck the affected flow on both desktop and mobile when the change is responsive.
+Follow the [interface audit](interface-audit.md) for the changed workflow. Inspect the component and its styles, then exercise the relevant states in the browser. Apply the same pass to small edits and new screens, with scope proportional to the change.
 
 ### Copy and layout check
 
