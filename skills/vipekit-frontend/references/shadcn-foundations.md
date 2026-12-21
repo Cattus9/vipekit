@@ -1,5 +1,11 @@
 # shadcn/ui foundations
 
+## Choose the starting point
+
+- For a clean React project with no framework specified, use Vite with TypeScript. Set up Tailwind, aliases, and shadcn/ui for that framework. Follow the matching setup for Next.js or another supported framework when the user specifies one. [Vite setup](https://ui.shadcn.com/docs/installation/vite)
+- In an existing app, check the installed stack first. A request for React works with an existing Vite or Next.js project. Reuse its design system unless the brief calls for a change. Honor explicit constraints such as CSS-only or no new dependencies and choose components accordingly.
+- Install only the required primitives and public registry items. Check the item's UI base, token requirements, dependencies, and usage terms before adding it. Import the reviewed component into the screen and connect it to the workflow. If one item is blocked, try a compatible public alternative for the same job and continue with the other regions.
+
 ## Confirm the project base
 
 Inspect `components.json`, the existing component imports, and the package manager. Select the matching documentation variant (Base UI, Radix UI, or React Aria) and keep its composition, trigger API, and installed dependencies consistent. Use `shadcn info` when the project's configuration needs clarification. [Components configuration](https://ui.shadcn.com/docs/components-json) · [CLI](https://ui.shadcn.com/docs/cli)

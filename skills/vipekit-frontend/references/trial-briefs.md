@@ -41,3 +41,15 @@ Build a collection review dashboard with Overview and Activity panels for a sing
 - The entry table leads in Overview. Tabs switch panels and the status filter changes only the table results. Sorting applies to the full dataset, including records that are currently off-page.
 - The primary review action has stronger emphasis than the row menu. The menu hands focus to a named confirmation dialog. When the record disappears after confirmation, focus moves to a remaining row control or the filter.
 - On a phone, verify access to the active panel, record identity, status, and row action. With reduced motion, walk the same workflow and verify the selection and result remain visible.
+
+## Same domain, different tasks
+
+Use one incident dataset in two briefs with different operator goals. In the first, an on-call operator needs to find and acknowledge the highest priority alert. In the second, an analyst needs to compare incident frequency over time and look up exact values. Compare their first viewports, regions, and component choices. The first should make the actionable queue easy to scan. The second should give the time trend and its exact values the right space. Check that the design can explain these choices from the data and workflow.
+
+## POS catalog integration trial
+
+Build a warm React POS for a small restaurant. Include menu search, category filters, an order panel with quantity controls, and simulated checkout. Include enough products and cart items to overflow at desktop and phone sizes. Pro access is unavailable.
+
+- Apply the skill's React default when the brief supplies no UI foundation. Put the menu in the first viewport and keep checkout within reach. Verify the planned scroll behavior in the rendered shell.
+- Install and use a fitting free catalog component and demonstrate it in the workflow. Explain the quantity fallback. Verify at least one meaningful transition and the same outcome with reduced motion.
+- Run the transaction flow and scroll both lists. On mobile, verify cart access and focus return after closing a drawer. Review greetings, promos, and badges against what the cashier needs to do.

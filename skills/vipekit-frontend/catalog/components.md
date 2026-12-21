@@ -2,6 +2,8 @@
 
 Start with a component's job. Style is a secondary cue and can change with the project's tokens. The Collection supplies the sources. Selection notes are Vipekit's guidance.
 
+For an unfamiliar domain, search by the action and input shape. Adding units, choosing one value, inspecting a selection, and confirming a change can each route to a different component group. Open the profiles that fit the actual jobs, then confirm the required state, access, and dependencies before installing.
+
 | Component or candidate | Job and fit | Compatibility and selection notes |
 | --- | --- | --- |
 | [shadcn/ui Button](https://ui.shadcn.com/docs/components/button) | Primary or secondary actions in forms and navigation | React and Tailwind. Reuse the project's Button when it already meets the interaction requirements. Use a link for navigation. |

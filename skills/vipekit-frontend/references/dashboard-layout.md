@@ -8,6 +8,19 @@
 
 When the shell includes a sidebar, use the [sidebar layout guide](sidebar-layout.md) to align repeated items and verify its behavior at both sizes.
 
+## Map the workspace and scrolling
+
+Sketch the shell before composing controls. For each region, record its job, desktop placement, behavior on a narrow screen, and whether it scrolls or stays visible.
+
+| Region | Decide before building |
+| --- | --- |
+| Header | Keep context and frequent global actions. For a persistent workspace header, place it outside the work area's scroll container or make it sticky against the element that actually scrolls. Let a short page heading flow with the content when it has no persistent job. |
+| Sidebar | Keep navigation reachable during work when it serves persistent destinations. If the sidebar can overflow, scroll its navigation list and leave space for visible focus. Choose a drawer or disclosure on phones when labels need room. |
+| Primary work area | Give the task the most width. Use a shared inset for the title, toolbar, and content. Let available width and item content decide the grid. |
+| Supporting work area | Keep related evidence or editable state beside the primary area when both must be used together. For a long supporting list, reserve space for its action and scroll the list as needed. On narrow screens, plan how users reach the panel and return to the primary task. |
+
+Name the actual scroll owner. When the shell should stay in place, give it a bounded viewport and let the intended content region shrink and scroll. For sticky positioning, check the nearest overflow ancestor, top inset, and available height. Populate enough items to overflow. In the browser, scroll each long region and check that persistent controls stay visible, all rows are reachable, and focus stays visible. Repeat at a viewport height that makes the main and supporting regions overflow.
+
 ## Use density and surfaces deliberately
 
 - Keep workspace headers to one short title. If navigation already gives the scope, remove a repeated eyebrow. Keep a description only when it adds a decision, constraint, or time range the user needs.
