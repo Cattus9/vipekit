@@ -21,10 +21,17 @@ Sketch the shell before composing controls. For each region, record its job, des
 
 Name the actual scroll owner. When the shell should stay in place, give it a bounded viewport and let the intended content region shrink and scroll. For sticky positioning, check the nearest overflow ancestor, top inset, and available height. Populate enough items to overflow. In the browser, scroll each long region and check that persistent controls stay visible, all rows are reachable, and focus stays visible. Repeat at a viewport height that makes the main and supporting regions overflow.
 
+## Choose how record details open
+
+- For repeated review, consider an adjacent detail panel or side drawer on desktop when the list helps the user decide. If the workflow needs switching between records while details stay open, use a non-modal panel. Preserve the active row, filters, and scroll position when the user returns to the list.
+- Use a dialog for a short, focused decision such as confirming a consequential change. On mobile, a sheet can suit short details, while a full-screen view can give long content or editing enough room. Keep the main action reachable as the content scrolls. If editing can leave unsaved changes, make saving and discarding explicit where needed.
+- Give a row one clear primary action. For example, let the record title open details and keep an accompanying chevron decorative. If a separate button is clearer, give it a meaningful accessible name and a comfortable touch target. Reserve a dedicated action column or menu for distinct commands when the workflow calls for them.
+
 ## Use density and surfaces deliberately
 
 - Keep workspace headers to one short title. If navigation already gives the scope, remove a repeated eyebrow. Keep a description only when it adds a decision, constraint, or time range the user needs.
 - Make the page title (`h1`) visibly one level above peer panel titles (`h2`). Keep the page title compact and peer panel titles consistent. Start with the project's typography tokens and tune size, weight, and spacing for the typeface, title length, and screen density. The Analytics preview is one starting point (28/17 px on desktop, 22/15 px on mobile). Check the rendered hierarchy at both sizes and fix oversized headings that push the working area down or panel titles that compete with the page title.
+- Use the same typography tokens across the page, table, and detail view. One interface family often works for a workspace. If the product uses a separate display face, give it a clear role and keep routine controls and data in the interface face. Check page, panel, and detail titles together so weight, size, and spacing express their roles at both widths.
 - Let the table headers orient readers when the list is the only region in a panel. Show the result count once, by the pagination or beside the filter when that count helps users judge the scope.
 - Give each metric a primary place to read it. Keep stage counts at their chart marks and period totals in the comparison table when those are the natural places to look up values. Use summary space for a derived finding that advances the task, such as “7 more incidents than the prior week” above a chart whose table already shows 10 and 17. Check that the summary and exact values use the same filters and periods. Repeat a value when it helps users make a decision in a separate view or state.
 - Match tabs, filters, and routine buttons to one compact control scale. Keep the track inset even and give each tab label enough space on both sides. Use the component's size or density setting where available. On narrow screens, omit optional tab icons before compressing text or touch targets.
@@ -44,6 +51,8 @@ Name the actual scroll owner. When the shell should stay in place, give it a bou
 ## Review with the actual content
 
 Use the [design review](design-decisions.md#review-the-render) on a real workflow. Start from the active view, change or clear a filter, operate on a record, and check the resulting scope, visible feedback, and focus. Confirm that exact chart values can be read without relying on hover and that a long name does not obscure the deciding field.
+
+On desktop and mobile, open a record from a filtered list, read a long detail, use the primary action, and return to the list. Check that the row action is discoverable without hover, controls remain reachable on a narrow screen, and any saved change is reflected in the list. With a keyboard, confirm visible focus on the row action, sensible focus on entry, Escape dismissal for modal surfaces, and focus restoration to the trigger or a logical fallback if the row disappears.
 
 Before adding animation to a chart, inspect the installed version's props and how it matches data points across updates. Use built-in motion when it fits, keep the chart mounted, and preserve series and category identities only where the compared values share a meaningful position. For two complete Monday–Sunday periods, use weekday categories and keep actual dates in the period control and data table. Keep the scale stable when readers compare the periods directly.
 
