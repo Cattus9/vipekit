@@ -47,6 +47,20 @@ Give related labels, controls, and content a shared inset. Start with the projec
 
 Fix functional and accessibility failures in scope before calling the screen ready. For visual patterns such as a dense table or repeated boundaries, keep them when the actual content and workflow justify them. Describe untested states as pending and report which viewports and interactions were checked.
 
+### Audit the changed interface
+
+Use the relevant checks below on the changed files and the rendered workflow. This pass applies to small edits as well as new screens.
+
+| When the change includes | Verify |
+| --- | --- |
+| Actions, links, or overlays | Use native controls where possible. Check accessible names, keyboard operation, visible focus through scrolling, and focus return after dismissal. On touch, test the whole visible target. |
+| Forms or data mutations | Keep input on failure, show feedback near the affected control, and announce relevant asynchronous updates. Check pending, success, and error states. For destructive actions, choose confirmation or undo according to reversibility. |
+| Search, navigation, or filtering | When state should be shareable or recoverable, test deep links, refresh, and Back/Forward. Verify that returning to a list restores useful context. |
+| Real content or dense data | Test long and localized text, browser zoom, and narrow layouts. Make values easy to compare with consistent formatting and aligned digits where appropriate. |
+| Motion | Test repeat and interruption with fast input. Name the properties a transition should affect and verify an equivalent reduced-motion path. |
+
+For each failure, identify the affected state, how to reproduce it, and the source file and line when known. Fix and recheck the affected flow on both desktop and mobile when the change is responsive.
+
 ### Copy and layout check
 
 **Treat filler and redundant copy as a review failure.** Remove eyebrows that repeat headings, subtitles that restate the panel's job, labels that duplicate a control's visible context, and paragraphs that exist to fill space. Review badges by their meaning and source. Keep one when it communicates a real state, a selection, or provenance that affects the user's interpretation. Put its label next to the relevant decision. Preserve accessible names and necessary instructions.
@@ -72,6 +86,7 @@ The finish check should exercise the primary action and show its result. Report 
 - For a warm or calm brief, start with image choice, color temperature, type, and spacing. If a reveal helps introduce a focal image, render the complete image by default and keep the headline and primary action immediately available.
 - A technical or editorial brief can support a character-grid reveal if it reinforces the subject. Use one focal effect and keep scrolling, reading, and navigation responsive during it.
 - For a stateful control, make the result of the user's action visible. Preserve an immediate focus indicator and a clear textual or semantic state.
+- For a transient toast, check the catalog for a fitting notification primitive, such as the [Arc UI Toast](../catalog/arc-ui/profiles/toast.md). Use its supported motion or give the existing toast a short opacity or position transition. Keep the message available immediately to assistive technology and readable without motion. Verify reduced motion, repeated notifications, and that the toast does not cover the next action. Inline feedback that stays beside the affected field can remain static.
 
 ### Choose motion from the interaction
 
@@ -100,3 +115,4 @@ Use the simpler variant if an effect fails a relevant check and the profile's su
 - The screen plan and rendered review draw on Taste Skill's workflow for matching composition to the page type and using a copy lint pass to catch repeat actions and stock phrasing. [Taste Skill](https://github.com/Leonxlnx/taste-skill)
 - The task-first distinction between a working screen and a marketing page, with separate checks for each, draws on Hallmark. [Hallmark](https://github.com/Nutlope/hallmark)
 - The checks for repeated containers, excessive copy, and controls that appear functional without changing anything draw on anti-slop. [anti-slop UI](https://github.com/miqdadbadjuber/anti-slop/blob/main/skills/antislop-ui/SKILL.md)
+- The interaction audit draws on Vercel's living interface guidelines and its scoped review command. Use the upstream detail for questions that the local checklist does not cover. [Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) · [Review command](https://github.com/vercel-labs/web-interface-guidelines/blob/main/command.md)
