@@ -1,8 +1,3 @@
-/* Hallmark · theme: custom · genre: atmospheric · posture: restrained · idea: a dithered landscape opens onto a public link index · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · the Collection preview carries real links and gives the landing page an immediate use. */
-/* Hallmark · waive 44c: retain the existing CUI-inspired hero proportions requested for Vipekit. */
-/* Hallmark · waive 59: the collection begins directly after the hero's fading landscape by design. */
-/* Hallmark · waive 77: Docs and Showcase are two planned destinations, not three invented features. */
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -351,4 +346,315 @@
 
 @utility grid-cols-collection-row {
   grid-template-columns: var(--collection-row-columns);
+}
+@layer components {
+  .home {
+    --home-ice: oklch(0.87 0.073 227);
+    --home-blue: oklch(0.79 0.118 233);
+    --home-panel: oklch(0.204 0.013 245);
+    --home-highlight: oklch(0.30 0.041 238);
+    --home-paper: oklch(0.975 0.006 230);
+    --home-shadow: oklch(0.09 0.004 245 / 0.52);
+    --home-lead: oklch(0.873 0.014 229);
+    --home-display: "Instrument Serif", Georgia, serif;
+    --home-glass: color-mix(in oklch, var(--background), transparent 10%);
+    --home-rule: color-mix(in oklch, var(--home-ice) 20%, var(--background));
+    --text-hero: clamp(2.85rem, 6.2vw, 5.125rem);
+    --hero-height: clamp(37rem, 72svh, 47rem);
+    --hero-scrim: color-mix(in oklch, var(--background), transparent 10%);
+    --hero-ink-high: oklch(0.82 0.086 228);
+    --hero-ink-low: oklch(0.43 0.086 246);
+    --hero-title-scroll-limit-px: 12;
+    --hero-title-scroll-rate: 0.05;
+  }
+
+  header[data-home] {
+    @apply bg-background/95 backdrop-blur-lg;
+  }
+
+  header[data-home] > div {
+    @apply py-1;
+  }
+
+  header[data-home] a { @apply min-h-11; }
+  .home :is(button, input, summary, a) { @apply scroll-mt-28; }
+
+  .home .landing-hero {
+    @apply pt-14 pb-32;
+    color: var(--home-paper);
+  }
+
+  .home .hero-landscape::after {
+    background: radial-gradient(ellipse 47% 66% at 50% 49%, var(--hero-scrim), transparent 100%);
+  }
+
+  .home .hero-motion-control {
+    @apply size-11 rounded-full;
+  }
+
+  .home-highlight, .home-ornament {
+    color: var(--home-ice);
+  }
+
+  .home-ornament {
+    @apply mx-auto block h-8 w-44;
+  }
+
+  .hero-scroll-title {
+    @apply mt-5;
+    font-size: var(--text-hero);
+    letter-spacing: var(--text-hero--letter-spacing);
+    line-height: var(--text-hero--line-height);
+    text-shadow: 0 0.04em 0.5em var(--home-shadow);
+  }
+
+  .hero-scroll-title em {
+    @apply block;
+    font-family: var(--home-display);
+    color: var(--home-ice);
+    letter-spacing: -0.032em;
+    font-size: 1.13em;
+    line-height: 1.06;
+  }
+
+  .hero-lead {
+    @apply mt-6 max-w-xl text-base sm:text-lg;
+    color: var(--home-lead);
+    text-shadow: 0 1px 5px var(--background);
+  }
+
+  .hero-actions { @apply mt-8; }
+
+  .install-command {
+    @apply flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-lg border px-4 text-nav;
+    background: var(--home-glass);
+    border-color: var(--home-rule);
+  }
+
+  .install-command:hover { border-color: var(--home-ice); }
+  .install-command svg { @apply size-4 shrink-0; }
+
+  .landing-preview .frame {
+    border-color: var(--home-rule);
+    box-shadow: 0 0 0 5px var(--home-glass), 0 0 0 6px var(--home-rule), 0 10px 28px var(--home-shadow);
+  }
+
+  .landing-preview .frame > div:first-child {
+    background: var(--home-panel);
+    border-color: var(--home-rule);
+  }
+
+  .walkthrough {
+    --walkthrough-height: clamp(29rem, 42vw, 33rem);
+    --film-sky: oklch(0.26 0.045 245);
+    --film-ink: oklch(0.16 0.018 243);
+    --film-mint: oklch(0.87 0.1 161);
+    --coffee-night: oklch(0.18 0.017 170);
+    --coffee-cream: oklch(0.963 0.034 89);
+    --coffee-honey: oklch(0.83 0.1 74);
+    --coffee-display: clamp(4.5rem, 7.3vw, 6.25rem);
+    --coffee-photo: url("/images/lento-pour.webp");
+    --film-shadow: 0 1.25rem 3rem var(--home-shadow);
+  }
+
+  .film-toggle {
+    @apply grid size-11 cursor-pointer place-items-center rounded-full text-muted-foreground hover:text-foreground focus-visible:-outline-offset-4;
+  }
+  .film-stage {
+    @apply relative isolate grid overflow-clip;
+    min-height: var(--walkthrough-height);
+    background: radial-gradient(ellipse at bottom left, var(--film-sky), transparent 70%),
+      radial-gradient(ellipse at top right, var(--film-sky), transparent 70%), var(--film-ink);
+  }
+  .film-screen { @apply relative grid min-w-0 place-items-center px-4 py-8; }
+  .film-engraving { @apply absolute inset-0 -z-10 size-full; color: var(--home-blue); }
+  .install-scene { @apply w-full max-w-xl; }
+  .demo-command {
+    @apply flex items-center gap-2 rounded-xl border bg-background py-2 pr-2 pl-3 text-xs leading-relaxed sm:gap-3 sm:pl-5 sm:text-sm;
+    border-color: var(--home-rule);
+    box-shadow: var(--film-shadow);
+  }
+  .copy-target, .send-target {
+    @apply relative ml-auto grid size-10 shrink-0 place-items-center rounded-lg bg-secondary;
+  }
+  .copy-target[data-done=true] { color: var(--film-mint); }
+  .film-pointer {
+    @apply pointer-events-none absolute top-1/2 left-1/2 z-10 -mt-1 -ml-1;
+    color: var(--film-ink);
+    filter: drop-shadow(0 2px 3px var(--home-shadow));
+  }
+  .film-pointer svg { fill: var(--home-paper); }
+  .film-pointer[data-paste=true] { @apply top-2 left-4; }
+  @media (prefers-reduced-motion: reduce) {
+    .film-pointer { @apply hidden; }
+  }
+
+  .agent-scene {
+    @apply w-full max-w-xl rounded-2xl border bg-background p-4 sm:p-6;
+    border-color: var(--home-rule);
+    box-shadow: var(--film-shadow);
+  }
+  .agent-terminal {
+    @apply my-6 font-mono text-xs leading-relaxed sm:text-sm;
+    color: var(--home-lead);
+  }
+  .agent-terminal > div:last-child { color: var(--film-mint); }
+  .typing-caret { @apply inline-block h-4 w-px align-middle; background: var(--home-ice); }
+  .agent-composer {
+    @apply rounded-xl border bg-card p-3 sm:p-4;
+    border-color: var(--home-rule);
+  }
+  .agent-composer p { @apply min-h-16 text-sm leading-relaxed sm:min-h-14 sm:text-base; }
+  .send-target { @apply size-8 rounded-full; }
+  .send-target[data-ready=true] { background: var(--home-ice); color: var(--background); }
+  .film-controls { @apply relative flex justify-center bg-card p-1; }
+  .film-progress {
+    @apply absolute inset-x-0 top-0 h-0.5 origin-left;
+    background: var(--home-blue);
+  }
+  .film-controls button {
+    @apply relative flex min-h-11 cursor-pointer items-center justify-center rounded-lg px-2.5 text-xs font-medium text-muted-foreground hover:text-foreground sm:px-6 sm:text-sm;
+  }
+  .film-controls button[aria-pressed=true] { color: var(--home-ice); }
+  .film-controls button + button::before {
+    content: "";
+    @apply absolute left-0 size-1 -translate-x-0.5 rotate-45 bg-muted-foreground/50;
+  }
+
+  .cafe {
+    @apply relative isolate flex min-w-0 flex-col justify-between gap-5 overflow-hidden px-6 py-7 sm:px-12 sm:py-9 lg:px-16;
+    color: var(--coffee-cream);
+    background: var(--coffee-night);
+  }
+  .cafe::before {
+    content: "";
+    @apply absolute inset-y-0 right-0 -z-10 w-3/5;
+    background: var(--coffee-photo) center 52% / cover;
+    mask-image: linear-gradient(to right, transparent, black 36%);
+  }
+  .cafe-mark {
+    @apply flex items-center gap-2 text-3xl tracking-tight italic;
+    font-family: var(--home-display);
+  }
+  .cafe-toggle {
+    @apply grid size-11 cursor-pointer place-items-center rounded-full;
+    background: color-mix(in oklch, var(--coffee-night) 65%, transparent);
+  }
+  .cafe-toggle:hover { color: var(--coffee-honey); }
+  .cafe-body { @apply flex flex-col items-start gap-7; }
+  .cafe h3 {
+    @apply italic;
+    font-family: var(--home-display);
+    font-size: var(--coffee-display);
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  .cafe h3 em { color: var(--coffee-honey); }
+  .cafe-action {
+    --primary: var(--coffee-cream);
+    --primary-foreground: var(--coffee-night);
+    --background: var(--coffee-night);
+  }
+  .cafe-action > span:first-child { background: var(--coffee-night); color: var(--coffee-honey); }
+  .cafe-menu { width: min(18rem, 70vw); }
+  .cafe-menu h3 { @apply mb-4 text-5xl; color: var(--coffee-honey); }
+  .cafe-menu dl { @apply grid gap-2 text-sm font-medium tabular-nums sm:text-base; }
+  .cafe-menu dd { color: var(--coffee-honey); }
+
+  .home-catalog { @apply pt-16 sm:pt-24; }
+  .home-catalog .home-ornament { @apply mb-5; }
+  .home-catalog h2 em {
+    font-family: var(--home-display);
+    font-size: 1.15em;
+    color: var(--home-ice);
+  }
+  .catalog-grid {
+    @apply mt-9 grid gap-x-6 gap-y-4 sm:mt-12;
+    --surface-muted: var(--home-panel);
+    --surface-raised: var(--card);
+    --link-accent: var(--home-ice);
+    --space-3: calc(var(--spacing) * 3);
+    --radius-panel: var(--radius-xl);
+    --radius-pill: var(--radius-4xl);
+    --shadow-raised: var(--shadow-lg);
+    --duration-fast: 150ms;
+    --ease-standard: var(--ease-out);
+    --border-strong: var(--home-ice);
+    --leading-body: var(--leading-relaxed);
+    --tracking-body: var(--tracking-normal);
+  }
+  .landscape-sample { @apply flex min-w-0 flex-col; }
+  .landscape-compare {
+    @apply min-h-72 flex-1;
+    --hero-image-focus-x: 0.5;
+    --hero-image-focus: 0.5;
+  }
+  .landscape-compare canvas { @apply absolute inset-0 bg-background; }
+  .landscape-compare:has([role="slider"]:focus-visible) { @apply outline-2 outline-offset-2 outline-ring; }
+  .traffic-sample, .icon-sample {
+    @apply rounded-xl border;
+    background: linear-gradient(140deg, var(--home-panel), var(--card));
+  }
+  .traffic-sample { @apply px-4 pt-3 pb-6 sm:px-6; }
+  .traffic-sample button, .icon-sample button {
+    @apply grid size-11 cursor-pointer place-items-center rounded-xl text-muted-foreground hover:text-foreground;
+  }
+  .traffic-sample button[aria-pressed=true], .icon-sample button[aria-pressed=true] {
+    color: var(--home-ice);
+    background: var(--home-highlight);
+  }
+  .icon-sample { @apply flex min-h-32 items-center justify-evenly px-2 sm:min-h-36; }
+  .icon-sample button { @apply bg-secondary text-foreground sm:size-14; }
+  .icon-sample button:hover { color: var(--home-ice); }
+  .home-library { @apply pt-20 sm:pt-28; }
+
+  @media (width >= 48rem) {
+    .catalog-grid { grid-template-columns: 1.35fr 1fr; }
+    .landscape-sample { @apply row-span-2; }
+  }
+
+  @media (width < 48rem) {
+    .walkthrough { --coffee-display: clamp(2.6rem, 13vw, 4.25rem); }
+    .cafe::before {
+      @apply h-3/5 w-full;
+      background-position: center 58%;
+      mask-image: linear-gradient(to top, transparent, black 42%);
+    }
+    .cafe { @apply justify-start; }
+    .cafe-body { @apply mt-auto; }
+    .cafe:has(.cafe-menu)::before { @apply opacity-30; }
+    .cafe h3 { text-shadow: 0 2px 8px var(--coffee-night); }
+    .cafe-menu h3 { @apply text-4xl; }
+    .home { --hero-preview-scroll-limit: 0rem; }
+    .home .landing-hero { @apply pt-20 pb-28; }
+    .hero-actions { @apply max-w-lg; }
+    .home .hero-actions a { @apply w-full; }
+    .hero-scroll-title { --text-hero: clamp(2.25rem, 11vw, 4rem); }
+    .hero-lead { @apply max-w-md text-sm; }
+    .home .hero-landscape::after {
+      background: radial-gradient(ellipse 80% 56% at center, var(--hero-scrim), transparent);
+    }
+    .install-command { @apply gap-2 px-3 py-2 text-xs; }
+    .home .hero-motion-control { @apply right-3 top-3; }
+    .home-library h3 { @apply text-sm; }
+  }
+
+  @media (width < 26rem) {
+    header[data-home] > div { @apply justify-center gap-y-0 pt-2; }
+    header[data-home] nav { @apply w-full justify-evenly; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-content { animation: home-arrival 600ms cubic-bezier(.22,1,.36,1) both; }
+    .agent-scene, .cafe, .cafe h3, .cafe-menu dl { animation: home-arrival 360ms ease-out; }
+    .walkthrough[data-running=false] .agent-scene { animation-play-state: paused; }
+    .icon-sample button { @apply transition-colors; }
+    .install-command { @apply transition-colors; }
+    .home-library li a { @apply transition-transform hover:-translate-y-0.5; }
+  }
+
+  @keyframes home-arrival {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 }

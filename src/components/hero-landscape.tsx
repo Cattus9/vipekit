@@ -33,9 +33,21 @@ export function HeroLandscape() {
     motion.addEventListener("change", syncPreference);
     renderer.current = mountDither(canvas, photo, () => setReady(true), motion);
     const stopTrackingScroll = trackHeroScroll(hero, landscape, scene, motion);
+    const followPointer = (event: PointerEvent) => {
+      if (event.pointerType === "mouse" && !motion.matches) {
+        renderer.current?.highlight(event.clientX, event.clientY);
+      }
+    };
+    const clearHighlight = () => renderer.current?.clearHighlight();
+    hero.addEventListener("pointermove", followPointer);
+    hero.addEventListener("pointerleave", clearHighlight);
+    window.addEventListener("scroll", clearHighlight, { passive: true });
 
     return () => {
       motion.removeEventListener("change", syncPreference);
+      hero.removeEventListener("pointermove", followPointer);
+      hero.removeEventListener("pointerleave", clearHighlight);
+      window.removeEventListener("scroll", clearHighlight);
       stopTrackingScroll();
       renderer.current?.dispose();
       renderer.current = null;

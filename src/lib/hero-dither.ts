@@ -54,17 +54,31 @@ export function mountDither(
   let phase = 0;
   let lastPaint = 0;
   let deviceCellSize = 1;
+  let pointer: { x: number; y: number } | null = null;
+  let spotX = 0;
+  let spotY = 0;
+  let intensity = 0;
 
   function paint(animate: boolean) {
     if (!frame) return;
 
     const { data, width, height } = frame;
+    // Lift the density of existing dots under the pointer, keeping the silhouettes intact.
+    if (pointer && animate) {
+      const bounds = canvas.getBoundingClientRect();
+      spotX = (pointer.x - bounds.left) / bounds.width * width;
+      spotY = (pointer.y - bounds.top) / bounds.height * height;
+    }
+    intensity = animate ? intensity + ((pointer ? strength : 0) - intensity) * 0.3 : 0;
+    const radius = Math.min(width, height) * 0.32;
     for (let y = 0; y < height; y++) {
+      const rowLight = intensity > 0.01 ? 1 - ((y - spotY) / radius) ** 2 : 0;
       for (let x = 0; x < width; x++) {
         const index = y * width + x;
         const band = animate ? (0.5 + 0.5 * Math.cos(sweepAngles[index] - phase)) ** 6 : 0;
         const threshold = bayer[(y % 8) * 8 + x % 8];
-        const density = values[index] * (1 + strength * band);
+        const light = rowLight > 0 ? Math.max(0, rowLight - ((x - spotX) / radius) ** 2) : 0;
+        const density = values[index] * (1 + strength * band + intensity * light ** 2);
         data[index * 4 + 3] = density > threshold ? 255 : 0;
       }
     }
@@ -148,6 +162,7 @@ export function mountDither(
   }
 
   function updateMotion() {
+    pointer = null;
     paint(!motion.matches);
     syncAnimation();
   }
@@ -171,7 +186,14 @@ export function mountDither(
   }
 
   return {
+    highlight(x: number, y: number) {
+      if (!paused) pointer = { x, y };
+    },
+    clearHighlight() {
+      pointer = null;
+    },
     setPaused(value: boolean) {
+      pointer = null;
       paused = value;
       syncAnimation();
     },

@@ -1,9 +1,9 @@
 ---
-name: vipekit-frontend
+name: spire-ui
 description: Design and build React frontends, including websites, dashboards, and task workspaces. Plan the layout, select and integrate components from Vipekit's shadcn-compatible and React catalog, and verify interaction and motion.
 ---
 
-# Vipekit Frontend
+# Spire
 
 Use this skill on its own to turn a plain-language brief into a visual direction, a screen layout, and a set of compatible components from the Collection snapshot. The design guidance and catalog are included in this package.
 
