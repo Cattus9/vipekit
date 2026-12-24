@@ -68,7 +68,6 @@ export default function HomePage() {
       <main className="home">
         <section className="landing-hero relative isolate grid place-items-center px-4 text-center sm:px-6" aria-labelledby="home-heading">
           <div className="hero-content relative z-10 flex w-full max-w-hero-copy min-w-0 flex-col items-center">
-            <Ornament />
             <h1 id="home-heading" className="hero-scroll-title font-normal">
               Give your agent <em>an eye for design.</em>
             </h1>
@@ -77,7 +76,7 @@ export default function HomePage() {
             </p>
             <div className="hero-actions flex w-full flex-col items-center justify-center gap-3 lg:flex-row">
               <SkillInstallCommand command={skillInstallCommand} />
-              <CollectionCta />
+              <CollectionCta label="Explore" />
             </div>
           </div>
           <HeroLandscape />

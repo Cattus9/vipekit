@@ -350,6 +350,7 @@
 @layer components {
   .home {
     --home-ice: oklch(0.87 0.073 227);
+    --home-display-accent: color-mix(in oklch, var(--home-ice) 63%, var(--home-paper));
     --home-blue: oklch(0.79 0.118 233);
     --home-panel: oklch(0.204 0.013 245);
     --home-highlight: oklch(0.30 0.041 238);
@@ -392,29 +393,29 @@
     @apply size-11 rounded-full;
   }
 
-  .home-highlight, .home-ornament {
+  .home-highlight {
     color: var(--home-ice);
   }
 
   .home-ornament {
     @apply mx-auto block h-8 w-44;
+    color: var(--home-display-accent);
   }
 
   .hero-scroll-title {
-    @apply mt-5;
     font-size: var(--text-hero);
     letter-spacing: var(--text-hero--letter-spacing);
-    line-height: var(--text-hero--line-height);
+    line-height: 1.02;
     text-shadow: 0 0.04em 0.5em var(--home-shadow);
   }
 
   .hero-scroll-title em {
-    @apply block;
+    @apply mt-1.5 block;
     font-family: var(--home-display);
-    color: var(--home-ice);
+    color: var(--home-display-accent);
     letter-spacing: -0.032em;
-    font-size: 1.13em;
-    line-height: 1.06;
+    font-size: 0.98em;
+    line-height: 1.04;
   }
 
   .hero-lead {
@@ -566,7 +567,7 @@
   .home-catalog h2 em {
     font-family: var(--home-display);
     font-size: 1.15em;
-    color: var(--home-ice);
+    color: var(--home-display-accent);
   }
   .catalog-grid {
     @apply mt-9 grid gap-x-6 gap-y-4 sm:mt-12;
